@@ -1,4 +1,4 @@
-# Pathway to Glory: Women's World Cup Brazil 2027
+# Every Kilometer to the Final: Women's World Cup Brazil 2027
 
 Pick a team and see its three group-stage games, where it plays if it finishes 1st or 2nd, the full route to the final on a map, and how its travel ranks among all 32 teams.
 
