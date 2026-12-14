@@ -230,7 +230,7 @@ function renderPick(){
     GT[g].forEach(function(c){h+='<button class="chip'+(st.team===c?" on":"")+'" data-t="'+c+'">'+(PON[c]?"Play-off winner":TN[c])+(PON[c]?'<small>'+PON[c].replace(" winner","")+'</small>':"")+'</button>';});
     h+='</div>';
   });
-  h+='</div><details class="rkp"><summary>Rank all 32 teams by travel difficulty</summary><div class="seg"><button class="tab'+(st.rk==="grp"?" on":"")+'" data-rk="grp">Group stage</button><button class="tab'+(st.rk==="run"?" on":"")+'" data-rk="run">Run to the final</button></div><p class="note">1 = most kilometers to cover. Straight-line distances between match cities. Run to the final averages the 1st-place and 2nd-place paths.</p><ol class="rk">';
+  h+='</div><details class="rkp"><summary>Rank all 32 teams by travel distance</summary><div class="seg"><button class="tab'+(st.rk==="grp"?" on":"")+'" data-rk="grp">Group stage</button><button class="tab'+(st.rk==="run"?" on":"")+'" data-rk="run">Run to the final</button></div><p class="note">1 = most kilometers to cover. Straight-line distances between match cities. Run to the final averages the 1st-place and 2nd-place paths.</p><ol class="rk">';
   RK._rows.slice().sort(function(a,b){return b[st.rk]-a[st.rk];}).forEach(function(r){h+='<li><button data-t="'+r.c+'"><span class="n">'+(tied(st.rk,r)?"T-":"")+r["rk_"+st.rk]+'</span><span class="t">'+tn(r.c)+' <em>'+TEAM_GROUP[r.c]+'</em></span><span class="k">'+Math.round(r[st.rk]).toLocaleString("en-US")+' km</span></button></li>';});
   $("pick").innerHTML=h+'</ol></details>';
 }
