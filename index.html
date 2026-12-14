@@ -88,12 +88,14 @@ h1 b{color:var(--acc);font-weight:800}
 .sp .v{font-size:24px;font-weight:800;margin-top:2px}
 .sp .s{font-size:15px;color:var(--sub);font-weight:500;margin-top:2px}
 .bmc{display:inline-block;text-decoration:none;font-weight:800;font-size:18px;background:#FFDD00;color:#0D1F1A;border:2px solid #0D1F1A;border-radius:999px;padding:12px 20px}
+.presby{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 4px;padding:12px 18px;background:var(--ink,#0D1F1A);color:#F1EEE4;border-radius:16px}.presby .k{font-size:12px;font-weight:800;letter-spacing:.16em;color:#B6F23A}.presby .v{font-size:20px;font-weight:800}.presby .s{font-size:14px;font-weight:500;opacity:.85;flex:1 1 240px}.presby a{color:#B6F23A;font-weight:800}.presby img,.sp img.lg{max-height:44px;max-width:150px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}.sp img.lg{display:block;margin-bottom:6px}
 .foot{margin-top:18px;font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.4}
 .foot a{color:var(--acc);font-weight:700}
 </style>
 <div class="wrap">
   <div class="brand">TRAVEL FUTBOL FAN</div>
   <h1>EVERY KILOMETER TO <b>THE FINAL</b></h1>
+  <div class="presby" id="presby"></div>
   <p class="lede">Women's World Cup Brazil 2027: pick a team and see every kilometer from its group games to the final at the Maracanã.</p>
   <div class="panel pick" id="pick"></div>
   <div id="out"></div>
@@ -107,6 +109,7 @@ var BRAZIL_PATH="M314.8,599.5L310.6,590.8L317.2,583.6L308.5,573.2L281.1,554.9L27
 var DRAW_DONE=true;                          // set true once TEAM_GROUP is complete
 var TEAM_GROUP={BRA:"A",NZL:"A",PRK:"A",PO1:"A",COL:"B",DEN:"B",ENG:"B",MAR:"B",ESP:"C",AUS:"C",MAW:"C",ARG:"C",ITA:"D",PO2:"D",CAN:"D",CHN:"D",GER:"E",PO3:"E",KOR:"E",NOR:"E",FRA:"F",ISL:"F",CMR:"F",JAM:"F",NED:"G",ALG:"G",JPN:"G",MEX:"G",USA:"H",PHI:"H",IRL:"H",SWE:"H"};                    // team id -> group letter
 var TEAM_MATCHES={BRA:[1,18,34],NZL:[1,17,33],PRK:[2,18,33],PO1:[2,17,34],COL:[3,19,35],DEN:[3,20,36],ENG:[4,19,36],MAR:[4,20,35],ESP:[5,22,37],AUS:[5,21,38],MAW:[6,22,38],ARG:[6,21,37],ITA:[7,24,40],PO2:[7,23,39],CAN:[8,24,39],CHN:[8,23,40],GER:[9,25,42],PO3:[9,26,41],KOR:[10,25,41],NOR:[10,26,42],FRA:[11,28,44],ISL:[11,27,43],CMR:[12,28,43],JAM:[12,27,44],NED:[13,30,45],ALG:[13,29,46],JPN:[14,30,46],MEX:[14,29,45],USA:[15,32,47],PHI:[15,31,48],IRL:[16,32,48],SWE:[16,31,47]};            // team id -> its three group match numbers (fill when FIFA publishes positions)
+var SITE_SPONSOR=null;                       // whole-dashboard sponsor: {name:"",line:"",logo:"https://...png",url:"https://..."}
 var SPONSORS={};                             // team id -> {name:"", line:""}
 /* ================================================= */
 var CITY={
@@ -298,10 +301,15 @@ function renderOut(){
   h+='</div></div>';
   $("out").innerHTML=h;
 }
+function sponsorHtml(s){return(s.logo?'<img class="lg" src="'+s.logo+'" alt="'+s.name+'">':'')+'<div class="v">'+(s.url?'<a href="'+s.url+'" target="_blank" rel="noopener sponsored" style="color:inherit">'+s.name+'</a>':s.name)+'</div><div class="s">'+(s.line||"")+'</div>';}
 function renderSponsor(){
+  var IG='https://www.instagram.com/travelfutbolfan/';
+  var ss=SITE_SPONSOR;
+  $("presby").innerHTML=ss?'<span class="k">PRESENTED BY</span>'+(ss.logo?'<img src="'+ss.logo+'" alt="'+ss.name+'">':'')+'<span class="v">'+(ss.url?'<a href="'+ss.url+'" target="_blank" rel="noopener sponsored" style="color:#F1EEE4">'+ss.name+'</a>':ss.name)+'</span><span class="s">'+(ss.line||"")+'</span>':
+   '<span class="k">PRESENTED BY</span><span class="v">Your brand here</span><span class="s">Sponsor the entire Every Kilometer to the Final dashboard. <a href="'+IG+'" target="_blank" rel="noopener">Message @TravelFutbolFan</a></span>';
   var sp=SPONSORS[st.team];
-  var left=sp?'<div><div class="k">PATHWAY PRESENTED BY</div><div class="v">'+sp.name+'</div><div class="s">'+(sp.line||"")+'</div></div>':
-   '<div><div class="k">PATHWAY PRESENTED BY</div><div class="v">Your brand here</div><div class="s">Want your business next to this team\'s road to Brazil? Message @TravelFutbolFan on Instagram.</div></div>';
+  var left=sp?'<div><div class="k">'+tn(st.team).toUpperCase()+' PAGE SPONSOR</div>'+sponsorHtml(sp)+'</div>':
+   '<div><div class="k">'+tn(st.team).toUpperCase()+' PAGE SPONSOR</div><div class="v">Your brand here</div><div class="s">Put your business on '+tn(st.team)+'\'s road to Brazil, seen by everyone who follows this team. <a href="'+IG+'" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Message @TravelFutbolFan</a></div></div>';
   $("sponsor").innerHTML=left+'<div style="text-align:center"><a class="bmc" href="https://www.buymeacoffee.com/travelfutbolfan" target="_blank" rel="noopener">Buy me a coffee</a><div class="s" style="font-size:13px;color:var(--sub);margin-top:6px;font-weight:500">Find this useful? Leave a tip.</div></div>';
   $("foot").innerHTML='Independent fan project by Travel Futbol Fan, not affiliated with FIFA. Matches, venues and dates follow FIFA\'s official match schedule published 11 December 2026. All kick-off times are local and subject to change. Distances are straight-line estimates.';
 }
