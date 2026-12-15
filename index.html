@@ -310,8 +310,8 @@ function renderSponsor(){
   var sp=SPONSORS[st.team];
   var left=sp?'<div><div class="k">'+tn(st.team).toUpperCase()+' PAGE SPONSOR</div>'+sponsorHtml(sp)+'</div>':
    '<div><div class="k">'+tn(st.team).toUpperCase()+' PAGE SPONSOR</div><div class="v">Your brand here</div><div class="s">Put your business on '+tn(st.team)+'\'s road to Brazil, seen by everyone who follows this team. <a href="'+IG+'" target="_blank" rel="noopener" style="color:var(--acc);font-weight:700">Message @TravelFutbolFan</a></div></div>';
-  $("sponsor").innerHTML=left+'<div style="text-align:center"><a class="bmc" href="https://www.buymeacoffee.com/travelfutbolfan" target="_blank" rel="noopener">Buy me a coffee</a><div class="s" style="font-size:13px;color:var(--sub);margin-top:6px;font-weight:500">Find this useful? Leave a tip.</div></div>';
-  $("foot").innerHTML='Independent fan project by Travel Futbol Fan, not affiliated with FIFA. Matches, venues and dates follow FIFA\'s official match schedule published 11 December 2026. All kick-off times are local and subject to change. Distances are straight-line estimates.';
+  $("sponsor").innerHTML=left;
+  $("foot").innerHTML='<div style="text-align:center;margin:6px 0 16px"><a class="bmc" href="https://www.buymeacoffee.com/travelfutbolfan" target="_blank" rel="noopener">Buy me a coffee</a><div style="font-size:13px;margin-top:6px">Find this useful? Leave a tip.</div></div>Independent fan project by Travel Futbol Fan, not affiliated with FIFA. Matches, venues and dates follow FIFA\'s official match schedule published 11 December 2026. All kick-off times are local and subject to change. Distances are straight-line estimates.';
 }
 function render(){if(!RK)buildRanks();renderTabs();renderPick();renderOut();renderSponsor();}
 document.addEventListener("click",function(ev){
